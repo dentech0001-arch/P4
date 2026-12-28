@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>P4 • Ruang Ulasan</title>
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+<header><div class="shell top">
+  <div class="brand"><b>P4</b><strong>Ruang Ulasan</strong></div>
+  <div class="tools"><span id="local"><i></i> Lokal</span><button id="help">Panduan</button></div>
+</div></header>
+<main class="shell">
+  <div class="intro"><div><h1>Ulasan Tokopedia</h1><p>Ambil komentar pembeli dan siapkan data untuk anotasi.</p></div>
+  <button id="demo" class="outline">Coba demo</button></div>
+  <section class="card create">
+    <form id="form">
+      <label class="link">Link produk<input type="url" id="url" required maxlength="2048" placeholder="https://www.tokopedia.com/toko/nama-produk" spellcheck="false"></label>
+      <label class="name">Merek <small>opsional</small><input id="brand" maxlength="100" placeholder="Contoh: Azarine"></label>
+      <label class="count">Target ulasan<input type="number" min="1" max="100000" id="target" value="100" required></label>
+      <button class="primary" id="run" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l13 8-13 8Z"/></svg>Mulai scraping</button>
+    </form>
+    <div class="options">
+      <label><input type="checkbox" id="all">Semua yang tersedia</label>
+      <label><input type="checkbox" id="manual">Periksa di browser dulu</label>
+      <span>Progres tersimpan otomatis</span>
+    </div>
+    <div id="status" hidden>
+      <div class="line"><b id="phase"></b><span id="numbers"></span>
+        <button id="stop" class="stop">Hentikan</button>
+      </div>
+      <progress id="bar"></progress><p id="message" role="status"></p>
+      <div id="preview"></div>
+      <div id="actions" hidden>
+        <button class="primary" id="continue">Simpan dan lanjut</button>
+        <button class="outline" id="retry">Baca ulang</button>
+        <button class="outline" id="pick">Pilih teks</button>
+      </div>
+    </div>
+  </section>
+  <div id="warning" role="alert" hidden></div>
+  <div class="datahead"><h2>Dataset <span id="tag" hidden>DEMO</span></h2>
+    <select id="product" aria-label="Filter produk"><option value="">Semua produk</option></select>
+  </div>
+  <div class="metrics">
+    <div><span>Jumlah ulasan</span><strong id="total">0</strong></div>
+    <div><span>Rating rata-rata</span><strong id="mean">—</strong></div>
+    <div><span>≤ 10 kata</span><strong id="short">0</strong></div>
+    <div><span>Teks berulang</span><strong id="repeated">0</strong></div>
+  </div>
+  <section class="card results">
+    <div class="toolbar">
+      <input type="search" id="query" placeholder="Cari teks ulasan…" aria-label="Cari teks ulasan">
+      <select id="rating" aria-label="Filter rating">
+        <option value="">Semua rating</option><option value="5">5 bintang</option><option value="4">4 bintang</option>
+        <option value="3">3 bintang</option><option value="2">2 bintang</option><option value="1">1 bintang</option><option value="0">Tanpa rating</option>
+      </select>
+      <div class="export"><select id="kind" aria-label="Format ekspor">
+        <option value="xlsx">Excel</option><option value="csv">CSV</option><option value="jsonl">JSONL</option><option value="labels">CSV anotasi</option>
+      </select><button class="dark" id="download" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Ekspor</button></div>
+    </div>
+    <div class="scroll"><table>
+      <thead><tr><th>ID</th><th>Produk</th><th>Rating</th><th>Ulasan</th><th>Tanggal</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table></div>
+    <div id="empty">
+      <svg viewBox="0 0 64 54" aria-hidden="true"><path fill="#e2f4ef" d="M12 6h31a8 8 0 0 1 8 8v13a8 8 0 0 1-8 8H25L13 45v-10a8 8 0 0 1-8-8V14a8 8 0 0 1 7-8Z"/><path d="M16 16h23M16 23h14"/><circle cx="44" cy="34" r="10" fill="#fff"/><path d="m51 41 8 8"/></svg>
+      <b id="empty-title">Belum ada ulasan</b><p id="empty-text">Tempel link produk di atas atau coba demo dengan data fiktif.</p>
+    </div>
+    <div class="foot"><span id="range">0 ulasan</span><button id="prev" aria-label="Sebelumnya">‹</button><button id="next" aria-label="Berikutnya">›</button></div>
+  </section>
+  <footer>Ekspor mengikuti filter aktif. Data disimpan di laptop ini.</footer>
+</main>
+<dialog id="guide">
+  <h2>Cara mengambil ulasan</h2>
+  <ol>
+    <li>Salin link lengkap dari bilah alamat halaman produk Tokopedia di desktop. Link pendek aplikasi perlu dibuka dulu.</li>
+    <li>Pilih target per link atau semua yang bisa dibaca. Gunakan mode pemeriksaan untuk memilih urutan dan melihat contoh sebelum menyimpan.</li>
+    <li>Biarkan jendela Tokopedia terbuka. Jika pembacaan gagal, buka semua ulasan dan klik <b>Baca ulang</b>. Gunakan <b>Pilih teks</b> untuk menandai satu komentar pembeli.</li>
+    <li>Filter tabel lalu ekspor. Pilih CSV anotasi supaya rating tidak terlihat oleh anotator.</li>
+  </ol>
+  <p>Untuk melanjutkan, masukkan URL yang sama dan pertahankan urutannya. Naikkan target jika kuota sebelumnya sudah tercapai. Hentikan pengambilan jika akses dibatasi.</p>
+  <button class="primary" id="close">Mengerti</button>
+</dialog>
+</body>
+</html>

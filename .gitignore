@@ -1,0 +1,49 @@
+# Local research data, config, annotations and browser state
+/data/
+/hasil/
+/output/
+/config/*
+!/config/README.md
+*.csv
+!src/tokoreview/assets/products.example.csv
+*.jsonl
+*.sqlite*
+*.db*
+*.xlsx
+*.parquet
+*.log
+*.har
+*.zip
+.env
+.env.*
+auth.json
+storage_state.json
+storageState.json
+cookies*
+/playwright-report/
+/test-results/
+/browser-profile/
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.coverage*
+htmlcov/
+dist/
+build/
+# Editor and OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Scraper diagnostics and export artifacts
+*.xls
+*.ndjson
+*.sqlite-*
+*.tmp
+*.trace
